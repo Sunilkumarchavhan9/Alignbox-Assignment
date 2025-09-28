@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fun Friday Group Chat</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body>
+    <div class="chat-container">
+        <header class="chat-header">
+            <button class="back-btn" onclick="goBack()">
+                <i data-lucide="arrow-left"></i>
+            </button>
+                <div class="group-info">
+                    <img src="https://ui-avatars.com/api/?name=Fun%20Friday%20Group&size=40&background=f59e0b&color=fff&bold=true" alt="Group Avatar" class="group-avatar">
+                    <h1 class="group-name">Fun Friday Group</h1>
+                </div>
+            <button class="anonymous-toggle" onclick="toggleAnonymous()">
+                <i data-lucide="users"></i>
+                <span class="anonymous-count">00</span>
+            </button>
+        </header>
+
+        <div class="anonymous-banner" id="anonymousBanner" style="display: none;">
+            <i data-lucide="users"></i>
+            <span>Now you're appearing as Anonymous!</span>
+            <i data-lucide="users"></i>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+            <div class="date-separator">
+                <span>8/20/2020</span>
+            </div>
+        </div>
+
+        <div class="typing-indicator" id="typingIndicator" style="display: none;">
+            <span>Someone is typing...</span>
+        </div>
+
+        <div class="message-input-container">
+            <div class="message-input-wrapper">
+                <input type="text" id="messageInput" placeholder="Type a message ..." class="message-input">
+                <div class="input-actions">
+                    <button class="action-btn" onclick="openCamera()">
+                        <i data-lucide="camera"></i>
+                    </button>
+                    <button class="action-btn" onclick="attachFile()">
+                        <i data-lucide="paperclip"></i>
+                    </button>
+                    <button class="send-btn" onclick="sendMessage()">
+                        <i data-lucide="send"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="userModal">
+        <div class="modal-content">
+            <h2>Join Fun Friday Group</h2>
+            <div class="form-group">
+                <label for="username">Username:</label>
+                <input type="text" id="username" placeholder="Enter your username" required>
+            </div>
+            <div class="form-group">
+                <label for="displayName">Display Name:</label>
+                <input type="text" id="displayName" placeholder="Enter your display name" required>
+            </div>
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="isAnonymous" checked>
+                    Join as Anonymous
+                </label>
+            </div>
+            <button class="join-btn" onclick="joinChat()">Join Chat</button>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
